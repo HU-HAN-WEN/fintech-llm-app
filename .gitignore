@@ -1,23 +1,107 @@
-# Python
+# >>> shared-template 01.project.gitignore v1 (2026-12-21)
+# 共用範本區塊：原樣複製，不在各庫改這一段；改版看第一行版本號。
+# 原則：只寫「一定是機密或產生物」的明確樣式。
+#       不用 *token*、*secret* 這類會誤擋原始碼的萬用字；
+#       build/、logs/ 這類常見名稱只擋專案根目錄那一層。
+# 技術棧專屬的規則（target/、.astro/、.next/、.terraform/ …）寫在結束標記下面。
+
+# 環境檔（範例檔要進版控）
+.env
+.env.*
+*.env
+!.env.example
+
+# 金鑰與憑證檔
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+*token*.json
+*cookies*.json
+cookies.txt
+service-account*.json
+*service_account*.json
+client_secret*.json
+auth.json
+*-key.json
+.npmrc
+.pypirc
+.netrc
+
+# 客戶或私人資料、資料庫匯出
+client-data/
+client_data/
+raw-data/
+raw_data/
+data/private/
+data/raw/
+exports/
+private/
+confidential/
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.bak
+*.dump
+*.dmp
+*.sql.gz
+
+# 本機設定
+*.local.json
+*.local.yaml
+*.local.yml
+config.local.*
+settings.local.*
+
+# 產生物與快取
+/build/
+/dist/
+/logs/
+/tmp/
+/temp/
+*.log
+node_modules/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+/coverage/
+.ipynb_checkpoints/
+.venv*/
+/venv/
+
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+
+# <<< shared-template end; project rules below
+
+# 本專案：Python 與 Gradio
 *.pyo
 *.pyd
 .Python
 env/
 venv/
-*.log
-
-# Gradio cache/logs
 gradio_temp/
 
-# OpenAI/HuggingFace API keys - IMPORTANT!
-.env           # 這行是關鍵，它告訴 Git 忽略 .env 文件
+# 大型檔案或模型（本機才有）
+/raid2/model/
 
-# Large files or models (if you download them locally)
-/raid2/model/ # 如果這是你本地的資料夾，確保不會被意外追蹤
-
-# 忽略專案內的數據檔，避免上傳機密資料
+# 資料檔（JSON 也擋）
 *.csv
 *.xlsx
 *.json
